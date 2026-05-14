@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>PDF Watermarker</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- KEEP SAME CSS FILE -->
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+
+  <body>
+    <div class="background-glow glow-1"></div>
+    <div class="background-glow glow-2"></div>
+
+    <main class="app-shell">
+      <!-- HERO -->
+      <section class="hero-section">
+        <div class="hero-badge">Startup-grade PDF Toolkit</div>
+
+        <h1 class="hero-title">Create Elegant PDF Watermarks</h1>
+
+        <p class="hero-description">
+          Upload your PDF, customize the watermark style, preview instantly, and
+          export beautifully branded documents.
+        </p>
+      </section>
+
+      <!-- MAIN -->
+      <section class="dashboard-card">
+        <!-- LEFT -->
+        <div class="form-panel">
+          <div class="section-header">
+            <h2>Watermark Settings</h2>
+
+            <p>Fine-tune every detail with a clean modern workflow.</p>
+          </div>
+
+          <form id="watermarkForm" class="watermark-form">
+            <!-- UPLOAD -->
+            <div class="upload-zone" id="uploadZone">
+              <input
+                type="file"
+                id="fileInput"
+                name="files"
+                accept=".pdf"
+                multiple
+                hidden
+                required
+              />
+
+              <div class="upload-content">
+                <div class="upload-icon">📄</div>
+
+                <h3>Drop your PDF here</h3>
+
+                <p>
+                  or
+
+                  <button
+                    type="button"
+                    class="inline-upload-btn"
+                    id="browseBtn"
+                  >
+                    browse files
+                  </button>
+                </p>
+
+                <span class="upload-meta"> PDF only • Max 25MB </span>
+              </div>
+            </div>
+
+            <!-- FILE INFO -->
+            <div class="uploaded-file hidden" id="uploadedFile">
+              <span id="fileName"></span>
+
+              <button type="button" class="remove-file-btn" id="removeFileBtn">
+                Remove
+              </button>
+            </div>
+
+            <!-- TEXT -->
+            <div class="input-group">
+              <label for="watermarkText"> Watermark Text </label>
+
+              <input
+                type="text"
+                id="watermarkText"
+                name="text"
+                placeholder="Confidential • Internal Use Only"
+                required
+              />
+            </div>
+
+            <!-- CONTROLS -->
+            <div class="controls-grid">
+              <!-- FONT SIZE -->
+              <div class="slider-card">
+                <div class="slider-header">
+                  <label for="fontSize"> Font Size </label>
+
+                  <span class="slider-value" data-value> 30px </span>
+                </div>
+
+                <input
+                  type="range"
+                  id="fontSize"
+                  name="fontsize"
+                  min="10"
+                  max="100"
+                  value="30"
+                />
+              </div>
+
+              <!-- ROTATION -->
+              <div class="slider-card">
+                <div class="slider-header">
+                  <label for="rotation"> Rotation </label>
+
+                  <span class="slider-value" data-value> 45° </span>
+                </div>
+
+                <input
+                  type="range"
+                  id="rotation"
+                  name="rotation"
+                  min="0"
+                  max="360"
+                  value="45"
+                />
+              </div>
+
+              <!-- SPACING X -->
+              <div class="slider-card">
+                <div class="slider-header">
+                  <label for="spacingX"> Horizontal Spacing </label>
+
+                  <span class="slider-value" data-value> 10 </span>
+                </div>
+
+                <input
+                  type="range"
+                  id="spacingX"
+                  name="spacing_x"
+                  min="4"
+                  max="30"
+                  value="10"
+                />
+              </div>
+
+              <!-- SPACING Y -->
+              <div class="slider-card">
+                <div class="slider-header">
+                  <label for="spacingY"> Vertical Spacing </label>
+
+                  <span class="slider-value" data-value> 6 </span>
+                </div>
+
+                <input
+                  type="range"
+                  id="spacingY"
+                  name="spacing_y"
+                  min="4"
+                  max="30"
+                  value="6"
+                />
+              </div>
+
+              <!-- OPACITY -->
+              <div class="slider-card">
+                <div class="slider-header">
+                  <label for="opacity"> Opacity </label>
+
+                  <span class="slider-value" data-value> 0.3 </span>
+                </div>
+
+                <input
+                  type="range"
+                  id="opacity"
+                  name="opacity"
+                  min="0.1"
+                  max="1"
+                  step="0.1"
+                  value="0.3"
+                />
+              </div>
+            </div>
+
+            <!-- OPTIONS -->
+            <div class="options-row">
+              <!-- COLOR -->
+              <div class="input-group">
+                <label for="color"> Watermark Color </label>
+
+                <div class="color-picker-wrapper">
+                  <input type="color" id="color" name="color" value="#ff7a18" />
+
+                  <span>#FF7A18</span>
+                </div>
+              </div>
+
+              <!-- MODE -->
+              <div class="input-group">
+                <label for="mode"> Watermark Mode </label>
+
+                <select id="mode" name="mode">
+                  <option value="single">Single Watermark</option>
+
+                  <option value="full">Full Page Pattern</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- BUTTON -->
+            <button type="submit" class="generate-btn" id="generateBtn">
+              <span class="btn-text"> Generate Preview </span>
+
+              <span class="btn-loader hidden"></span>
+            </button>
+          </form>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="preview-panel">
+          <div class="section-header">
+            <h2>Live Preview</h2>
+
+            <p>Your processed PDF will appear here.</p>
+          </div>
+
+          <div class="preview-wrapper">
+            <!-- PLACEHOLDER -->
+            <div class="preview-placeholder" id="previewPlaceholder">
+              <div class="preview-icon">✨</div>
+
+              <h3>No Preview Yet</h3>
+
+              <p>Upload a PDF and generate your watermark preview.</p>
+            </div>
+
+            <!-- IFRAME -->
+            <iframe id="pdfPreview" class="pdf-preview hidden"></iframe>
+          </div>
+
+          <!-- DOWNLOAD -->
+          <a id="downloadBtn" class="download-btn hidden" href="#" download>
+            Download PDF
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- WORKING SCRIPT -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        /* =========================
+             ELEMENTS
+          ========================= */
+
+        const form = document.getElementById("watermarkForm");
+
+        const uploadZone = document.getElementById("uploadZone");
+
+        const fileInput = document.getElementById("fileInput");
+
+        const browseBtn = document.getElementById("browseBtn");
+
+        const uploadedFile = document.getElementById("uploadedFile");
+
+        const fileName = document.getElementById("fileName");
+
+        const removeFileBtn = document.getElementById("removeFileBtn");
+
+        const pdfPreview = document.getElementById("pdfPreview");
+
+        const previewPlaceholder =
+          document.getElementById("previewPlaceholder");
+
+        const downloadBtn = document.getElementById("downloadBtn");
+
+        const generateBtn = document.getElementById("generateBtn");
+
+        const btnText = generateBtn.querySelector(".btn-text");
+
+        const btnLoader = generateBtn.querySelector(".btn-loader");
+
+        /* =========================
+             SLIDER VALUES
+          ========================= */
+
+        const sliders = [
+          {
+            id: "fontSize",
+            suffix: "px",
+          },
+          {
+            id: "rotation",
+            suffix: "°",
+          },
+          {
+            id: "spacingX",
+            suffix: "",
+          },
+          {
+            id: "spacingY",
+            suffix: "",
+          },
+          {
+            id: "opacity",
+            suffix: "",
+          },
+        ];
+
+        sliders.forEach((sliderData) => {
+          const slider = document.getElementById(sliderData.id);
+
+          if (!slider) return;
+
+          const valueDisplay =
+            slider.parentElement.querySelector("[data-value]");
+
+          const updateValue = () => {
+            valueDisplay.textContent = slider.value + sliderData.suffix;
+          };
+
+          slider.addEventListener("input", updateValue);
+
+          updateValue();
+        });
+
+        /* =========================
+             COLOR PICKER
+          ========================= */
+
+        const colorInput = document.getElementById("color");
+
+        const colorText = colorInput.parentElement.querySelector("span");
+
+        colorInput.addEventListener("input", () => {
+          colorText.textContent = colorInput.value.toUpperCase();
+        });
+
+        /* =========================
+             FILE PICKER
+          ========================= */
+
+        browseBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+
+          fileInput.click();
+        });
+
+        uploadZone.addEventListener("click", () => {
+          fileInput.click();
+        });
+
+        fileInput.addEventListener("change", handleFileSelection);
+
+        function handleFileSelection() {
+          const files = fileInput.files;
+
+          if (!files.length) return;
+
+          fileName.textContent = `${files.length} PDF(s) selected`;
+
+          uploadedFile.classList.remove("hidden");
+        }
+
+        /* =========================
+             REMOVE FILE
+          ========================= */
+
+        removeFileBtn.addEventListener("click", () => {
+          fileInput.value = "";
+
+          uploadedFile.classList.add("hidden");
+
+          pdfPreview.src = "";
+
+          pdfPreview.classList.add("hidden");
+
+          previewPlaceholder.classList.remove("hidden");
+
+          downloadBtn.classList.add("hidden");
+        });
+
+        /* =========================
+             DRAG & DROP
+          ========================= */
+
+        ["dragenter", "dragover"].forEach((eventName) => {
+          uploadZone.addEventListener(eventName, (e) => {
+            e.preventDefault();
+
+            uploadZone.classList.add("drag-active");
+          });
+        });
+
+        ["dragleave", "drop"].forEach((eventName) => {
+          uploadZone.addEventListener(eventName, (e) => {
+            e.preventDefault();
+
+            uploadZone.classList.remove("drag-active");
+          });
+        });
+
+        uploadZone.addEventListener("drop", (e) => {
+          const files = e.dataTransfer.files;
+
+          if (!files.length) return;
+
+          fileInput.files = files;
+
+          handleFileSelection();
+        });
+
+        /* =========================
+             FORM SUBMIT
+          ========================= */
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          if (!fileInput.files.length) {
+            alert("Please upload PDFs");
+
+            return;
+          }
+
+          toggleLoading(true);
+
+          try {
+            const formData = new FormData(form);
+
+            const response = await fetch("/watermark", {
+              method: "POST",
+              body: formData,
+            });
+
+            if (!response.ok) {
+              throw new Error("Failed to generate PDFs");
+            }
+
+            const data = await response.json();
+
+            // preview first PDF
+            pdfPreview.src = data.preview_url;
+
+            pdfPreview.classList.remove("hidden");
+
+            previewPlaceholder.classList.add("hidden");
+
+            // ZIP download
+            downloadBtn.href = data.zip_url;
+
+            if (data.zip_filename) {
+              downloadBtn.download = data.zip_filename;
+            } else {
+              downloadBtn.download = "watermarked_pdfs.zip";
+            }
+
+            downloadBtn.textContent = "Download ZIP";
+
+            downloadBtn.classList.remove("hidden");
+          } catch (error) {
+            console.error(error);
+
+            alert("Failed to process PDFs");
+          } finally {
+            toggleLoading(false);
+          }
+        });
+
+        /* =========================
+             HELPERS
+          ========================= */
+
+        function toggleLoading(isLoading) {
+          generateBtn.disabled = isLoading;
+
+          btnText.classList.toggle("hidden", isLoading);
+
+          btnLoader.classList.toggle("hidden", !isLoading);
+        }
+
+        function showPreview(url) {
+          pdfPreview.src = url;
+
+          pdfPreview.classList.remove("hidden");
+
+          previewPlaceholder.classList.add("hidden");
+
+          downloadBtn.href = url;
+
+          downloadBtn.classList.remove("hidden");
+        }
+      });
+    </script>
+  </body>
+</html>
